@@ -11,45 +11,59 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-TermAddIn%20Extension-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planning%20(Phase%204)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Released-brightgreen.svg)]()
 
 ## 📖 概要
 
 **TermAddIn_LxiEvent** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **LXI 拡張機能（Extended Functions）の LXI Event Messaging および LXI Event Logs 専用エクステンション（`TermAnalysis.LxiEvent`）** です。
 
-BNC トリガケーブルなどのハードウェア配線を敷設することなく、Ethernet（LAN）上のマルチキャスト UDP（標準 `224.0.23.159:5044`）およびユニキャスト TCP を用いて、 **複数 LXI 計測器へのイベント同期トリガ送出（`LAN0`〜`LAN7`・カスタム EventID）、機器側イベントの非同期受信待機、および LXI Event Logs の時系列取得** を Excel シーケンスから実行できます。
+BNC トリガケーブルなどのハードウェア配線を敷設することなく、Ethernet（LAN）上の UDP マルチキャスト（標準 `224.0.23.159:5044` / IPv6 マルチキャスト）および UDP ユニキャストを用いて、 **複数 LXI 計測器へのイベント同期トリガ送出（`LAN0`〜`LAN7`・カスタム EventID）、機器側イベントの受信待機、および LXI Event Logs（`/lxi/eventlog` 生 XML）の取得** を Excel シーケンスから実行できます。
 
 > [!NOTE]
-> **提供ステータスおよび利用前提（企画中・Phase 4 リリース予定）**  
-> 本エクステンションは現在 **企画・設計段階（Phase 4 実装予定）** であり、[TermAddIn 本体](https://github.com/Monaca-App/TermAddIn) 上で動作する選択購入型の独立エクステンションとして提供予定です。  
-> 予定価格は **`TermAddIn_LxiEvent` 個別ライセンス（一括 ¥32,000 / 月額 ¥3,000 / 週額 ¥1,000・税別・予定）** を想定しています（ライセンス未配置時は 10 分間の期間限定試用モードで動作予定）。
+> **提供ステータスおよび利用前提（実装済み・リリース版）**  
+> 本エクステンションは [TermAddIn 本体](https://github.com/Monaca-App/TermAddIn) 上で動作する選択購入型の独立エクステンションとして提供しています。  
+> ライセンスは **`TermAddIn_LxiEvent` 個別ライセンス（一括 ¥32,000 / 月額 ¥3,000 / 週額 ¥1,000・税別）** です（ライセンス未配置時は 10 分間の期間限定試用モードで動作します）。
 
 ---
 
 ## ✨ 主な機能・特徴
 
-1. **LXI 標準 LAN イベントパケットの Pure C# 構築・解析**
-   * LXI 規格フォーマット（マジック `"LXI"` ＋ Domain ＋ EventID 16B［`LAN0`〜`LAN7` 等］＋ SequenceNumber ＋ TimestampSeconds / Nanoseconds ＋ Flags ＋ 任意ペイロード）を `.NET` 標準の `UdpClient` / `TcpClient` で完結処理します。
-2. **配線レスでの複数機器イベント同期トリガ ＆ 非同期待機**
-   * PC から複数台の LXI 計測器へ LAN イベントを一斉送出できるほか、計測器が発報した測定完了イベントやアラームイベントをタイムアウト付きで非同期待機し、受信時刻・送信元 IP・データを変数へ格納して分岐制御できます。
-3. **LXI Event Logs の自動取得・Excel 時系列展開**
-   * LXI Event Logs 対応機器（`http(s)://<ip>/lxi/eventlog` 等）からイベント履歴を XML 取得し、検査エビデンスやトラブル解析用として Excel シート・ログファイルへ展開します。
-4. **PTP 未来時刻指定トリガ（`LxiSync`）とのシームレス連携**
-   * [TermAddIn_LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync) で算出した未来タイムスタンプを `LxiEvent_Send` に渡すことで、LAN 遅延の揺らぎに左右されない高精度な同時計測トリガを構築できます。
-5. **`TermEmulator` 仮想 LAN Event シミュレータ連携**
-   * **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiEvent` 仮想スレーブ（UDP マルチキャスト参加・模擬イベント送出・イベントログ蓄積、`TermAddIn_LxiEvent.License` 相互共用）および **[c2c](https://github.com/Monaca-App/c2c)** の UDP モニターにより、実機なしでイベント連携シーケンスを検証できます。
+1. **LXI 標準 LAN イベントパケットの Pure C# UDP 実装**
+   * LXI 規格フォーマット（マジック `"LXI"` ＋ Domain ＋ EventID 16B［`LAN0`〜`LAN7` 等］＋ SequenceNumber ＋ TimestampSeconds / Nanoseconds ＋ Flags ＋ 任意ペイロード）を `.NET` 標準の `UdpClient`（IPv4 / IPv6 対応）で完結処理します。
+2. **配線レスでの複数機器イベント同期トリガ ＆ タイムアウト付き受信待機**
+   * PC から複数台の LXI 計測器へ LAN イベントを一斉送出できるほか、計測器が発報した測定完了イベントやアラームイベントをタイムアウト付きで待機し、受信情報（`EventID,Timestamp,SourceEndpoint,Data`）を変数へ格納できます。
+3. **LXI Event Logs の自動取得（HTTP / HTTPS）**
+   * LXI Event Logs 対応機器（`http(s)://<Host>/lxi/eventlog`）からイベント履歴の生 XML 文字列を取得し、変数およびワークバッファへ格納できます。
+4. **`LxiSync` 等の他 LXI 拡張とのシームレス連携**
+   * [TermAddIn_LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync) で算出した未来時刻文字列をデータペイロードとして送信するなど、他 LXI 拡張と組み合わせた同期シーケンスを構築できます。
+5. **`TermEmulator` 仮想スレーブ ＆ サンプル 4 点セット同梱**
+   * **サンプル CSV（`*.csv`）・生成 AI プロンプト（`*_prompt.md`）・ActiveX ボタン付き Excel サンプルブック（`*.xlsx`）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 3 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiEvent` 仮想スレーブ（`TermAddIn_LxiEvent.License` 相互共用）および **[c2c](https://github.com/Monaca-App/c2c)** の UDP モニターと組み合わせて検証できます。
 
 ---
 
-## 🔌 提供予定コマンド一覧（`LxiEvent_*`）
+## 🔌 提供コマンド一覧（`LxiEvent_*`）
 
 | コマンド名 | 主な役割・用途 |
 | :--- | :--- |
-| **`LxiEvent_Open`** | 指定ドメイン・マルチキャスト UDP（既定 `224.0.23.159:5044`）または TCP ポートでイベントリスナーを開始 |
-| **`LxiEvent_Close`** | イベントリスナーを安全に停止し、マルチキャストグループを離脱 |
-| **`LxiEvent_Send`** | 指定 `EventID`（`LAN0`〜`LAN7` やカスタム名）、フラグ、タイムスタンプ（即時／未来時刻）、任意データを送出 |
-| **`LxiEvent_Wait`** | 指定 `EventID` の受信をタイムアウト付きで非同期待機し、受信タイムスタンプ・送信元 IP・ペイロードを変数へ格納（タイムアウト分岐対応） |
-| **`LxiEvent_GetLog`** | 指定 IP の LXI 計測器から LXI Event Log を取得して出力・セル展開 |
+| **`LxiEvent_Open`** | 指定アドレス・UDP ポート（既定 `224.0.23.159:5044`）・ドメイン（既定 `0`）で UDP イベントソケットを開設 |
+| **`LxiEvent_Close`** | UDP イベントソケットを安全に停止し、マルチキャストグループを離脱 |
+| **`LxiEvent_Send`** | 指定 `EventID`（`LAN0`〜`LAN7` やカスタム名）、任意 UTF-8 データ、フラグを送出（送信時 UTC 時刻を自動付与） |
+| **`LxiEvent_Wait`** | 指定 `EventID`（空文字で任意イベント）の受信を待機し、`EventID,Timestamp,SourceEndpoint,Data` 形式で格納 |
+| **`LxiEvent_GetLog`** | 指定ホストの `/lxi/eventlog` から LXI Event Log の生 XML 文字列を取得して格納 |
+
+---
+
+## 📦 同梱サンプル資材一覧（`Sample/LxiEvent/`）
+
+実機なしでも `TermEmulator` の仮想スレーブと連携して動作確認できる **サンプル 4 点セット（全 3 機種）＋ AI 生成指示書（[`Sample/LxiEvent/指示書.txt`](./Sample/LxiEvent/指示書.txt)）** を同梱しています。
+
+| 対象機器・用途 | サンプルマクロ (CSV) | Excel サンプルブック (XLSX) | AI 生成プロンプト (MD) | TermEmulator プロファイル (XML) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Keysight N6705C** （DC パワーアナライザ / Event 同期） | [`Keysight_N6705C_Event.csv`](./Sample/LxiEvent/Keysight_N6705C_Event.csv) | [`Keysight_N6705C_Event.xlsx`](./Sample/LxiEvent/Keysight_N6705C_Event.xlsx) | [`Keysight_N6705C_Event_prompt.md`](./Sample/LxiEvent/Keysight_N6705C_Event_prompt.md) | [`Keysight_N6705C_Event.temu.xml`](./Sample/LxiEvent/Keysight_N6705C_Event.temu.xml) |
+| **Pickering LXI マトリクススイッチ** （Event 連携） | [`Pickering_LxiSwitch_Event.csv`](./Sample/LxiEvent/Pickering_LxiSwitch_Event.csv) | [`Pickering_LxiSwitch_Event.xlsx`](./Sample/LxiEvent/Pickering_LxiSwitch_Event.xlsx) | [`Pickering_LxiSwitch_Event_prompt.md`](./Sample/LxiEvent/Pickering_LxiSwitch_Event_prompt.md) | [`Pickering_LxiSwitch_Event.temu.xml`](./Sample/LxiEvent/Pickering_LxiSwitch_Event.temu.xml) |
+| **Rohde & Schwarz FSVA3000** （Event 同期スイープ） | [`RS_FSVA_Event.csv`](./Sample/LxiEvent/RS_FSVA_Event.csv) | [`RS_FSVA_Event.xlsx`](./Sample/LxiEvent/RS_FSVA_Event.xlsx) | [`RS_FSVA_Event_prompt.md`](./Sample/LxiEvent/RS_FSVA_Event_prompt.md) | [`RS_FSVA_Event.temu.xml`](./Sample/LxiEvent/RS_FSVA_Event.temu.xml) |
+
+* **AI 一括生成指示書**: [`Sample/LxiEvent/指示書.txt`](./Sample/LxiEvent/指示書.txt)
 
 ---
 
@@ -61,38 +75,34 @@ BNC トリガケーブルなどのハードウェア配線を敷設すること�
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須アドイン** | [TermAddIn](https://github.com/Monaca-App/TermAddIn) (Excel VSTO アドイン) |
 | **ランタイム** | .NET Framework 4.8 / Visual Studio 2010 Tools for Office Runtime（※ NI-VISA / Bonjour 不要） |
-| **インターフェース** | Ethernet (UDP マルチキャスト `224.0.23.159:5044` / TCP・IPv4/IPv6 対応) |
+| **インターフェース** | Ethernet (UDP マルチキャスト `224.0.23.159:5044` / UDP ユニキャスト・IPv4/IPv6 対応) |
 | **対応規格** | LXI Event Messaging Extended Function / LXI Event Logs Extended Function |
 
 ---
 
 ## 🔗 LAN（LXI 規格）独立エクステンション・ラインナップ
 
-| カテゴリ | エクステンション | 主な対象プロトコル・用途 | 予定価格（税別・一括） | ページ |
+| カテゴリ | エクステンション | 主な対象プロトコル・用途 | 価格（税別・一括） | ページ |
 | :---: | :--- | :--- | :---: | :---: |
 | **基本通信 ①** | **`TermAddIn_LxiRaw`** | SCPI Raw Socket (`5025`) ＋ バイナリブロック転送 | ¥32,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiRaw) |
 | **基本通信 ②** | **`TermAddIn_LxiVxi11`** | VXI-11 (ONC RPC / `111`) ＋ 帯域外 STB・Clear・Trigger・Lock | ¥49,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiVxi11) |
 | **基本通信 ③** | **`TermAddIn_LxiHiSlip`** | HiSLIP (`4880` / 2ch) ＋ LXI 1.6 TLS 2.0 高速波形転送 | ¥49,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
-| **LXI 拡張 ①** | **`TermAddIn_LxiEvent`** *(本ページ)* | LXI Event Messaging (UDP `5044` / TCP) ＆ Event Logs | ¥32,000 | 本ページ |
+| **LXI 拡張 ①** | **`TermAddIn_LxiEvent`** *(本ページ)* | LXI Event Messaging (UDP `5044`) ＆ Event Logs | ¥32,000 | 本ページ |
 | **LXI 拡張 ②** | **`TermAddIn_LxiSync`** | IEEE 1588 PTPv2 時刻同期監視 ＆ Wired Trigger Bus (WTB) | ¥49,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiSync) |
 | **運用拡張 ③** | **`TermAddIn_LxiMulti`** | 複数 LXI 計測器の同時セッション・エイリアス管理・並列クエリ | ¥32,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiMulti) |
 
 ---
 
-## 💳 ライセンス・予定価格プラン（TermAddIn_LxiEvent）
+## 💳 ライセンス・価格プラン（TermAddIn_LxiEvent）
 
-> [!NOTE]
-> **リリース準備中（予定価格）**  
-> 本エクステンションは Phase 4 として開発予定です。以下は設計検討段階の予定価格（税別）であり、正式リリース時にインストーラーおよびオンライン決済リンクを公開します。
-
-| プラン | 予定価格（税別） | ステータス |
+| プラン | 価格（税別） | ステータス |
 | :--- | :---: | :---: |
-| **一括購入（買い切りライセンス）**<br>無期限で永続利用できるライセンスです。 | **¥32,000** | 準備中（Phase 4 予定） |
-| **月額サブスクリプション**<br>月単位で利用できる定期プランです。 | **¥3,000** / 月 | 準備中（Phase 4 予定） |
-| **週額サブスクリプション**<br>短期評価や単発テスト向けのプランです。 | **¥1,000** / 週 | 準備中（Phase 4 予定） |
+| **一括購入（買い切りライセンス）**<br>無期限で永続利用できるライセンスです。 | **¥32,000** | 提供中 |
+| **月額サブスクリプション**<br>月単位で利用できる定期プランです。 | **¥3,000** / 月 | 提供中 |
+| **週額サブスクリプション**<br>短期評価や単発テスト向けのプランです。 | **¥1,000** / 週 | 提供中 |
 
-* ※ **ライセンスファイル名（予定）**: `TermAddIn_LxiEvent.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_LxiEvent.License`（`TermEmulator` 対応仮想スレーブと相互共用可能）
+* ※ **ライセンスファイル名**: `TermAddIn_LxiEvent.License`
+* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_LxiEvent.License`（または `%USERPROFILE%\Desktop\Monaca\TermAddIn_LxiEvent.License`、`TermEmulator` 対応仮想スレーブと相互共用可能）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---

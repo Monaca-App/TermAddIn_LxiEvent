@@ -1,0 +1,51 @@
+ターミナルコマンド実行 を禁止した状態で、以下を実行してください
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.keysight.com/find/N6705C (Keysight N6705C Programmer's Reference) を元に、
+
+Keysight Technologies N6705C DC パワーアナライザ (LXI Event 同期) 用の LxiEvent マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Keysight_N6705C_Event_prompt.md として作成してください
+
+続いて その Keysight_N6705C_Event_prompt.md から LxiEvent マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Keysight_N6705C_Event.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Keysight_N6705C_Event.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Keysight_N6705C_Event.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.pickeringtest.com/ (Pickering LXI Switching User Manual) を元に、
+
+Pickering Interfaces 60-550 / LXI マトリクススイッチ (LXI Event 連携) 用の LxiEvent マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Pickering_LxiSwitch_Event_prompt.md として作成してください
+
+続いて その Pickering_LxiSwitch_Event_prompt.md から LxiEvent マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Pickering_LxiSwitch_Event.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Pickering_LxiSwitch_Event.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Pickering_LxiSwitch_Event.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html (R&S FSV3000 / FSVA3000 User Manual) を元に、
+
+Rohde & Schwarz R&S FSVA3000 (LXI Event 同期スイープ) 用の LxiEvent マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\RS_FSVA_Event_prompt.md として作成してください
+
+続いて その RS_FSVA_Event_prompt.md から LxiEvent マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\RS_FSVA_Event.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 RS_FSVA_Event.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\RS_FSVA_Event.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）

@@ -1,0 +1,53 @@
+; ==============================================================================
+; Term Macro Script (LxiEvent)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: LxiEvent - 60-550 / LXI マトリクススイッチ (LXI Event 連携)
+; ==============================================================================
+TITLE, "LxiEvent - 60-550 / LXI マトリクススイッチ (LXI Event 連携)"
+
+COMMAND, "EVT_PICKERING_INIT"
+,PARAM, "MCAST_IP", Text, "マルチキャストIP", "224.0.23.159"
+,PARAM, "PORT", Text, "UDPポート", "5044"
+,PARAM, "DOMAIN", List, "LXIドメイン番号", "0", "1", "2"
+,SEQUENCE, 10, LxiEvent_Open, "$MCAST_IP$", $PORT$, $DOMAIN$
+,SEQUENCE, 20, Exit
+
+COMMAND, "EVT_PICKERING_TRIGGER_LOOP", "RESULT_DATA"
+,PARAM, "SEND_EVENT", List, "送出EventID", "LAN0", "LAN1", "LAN2", "LAN3"
+,PARAM, "WAIT_EVENT", List, "待機EventID", "LAN2", "LAN0", "LAN1", "LAN2", "LAN3"
+,PARAM, "EVENT_PAYLOAD", List, "送出ペイロード", "START", "TRIG", "SYNC"
+,PARAM, "TIMEOUT_MS", List, "待機タイムアウト(ms)", "5000", "1000", "10000"
+,PARAM, "COUNT", List, "実行回数", "1", "5", "10", "50"
+,PARAM, "INTERVAL", List, "周期(ms)", "200", "100", "500", "1000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "受信イベント結果", ""
+,PARAM, "EVT_INFO", Work, "受信イベント情報", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Param_Set, "EVT_PICKERING_TRIGGER_LOOP", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiEvent_Send, "$SEND_EVENT$", "$EVENT_PAYLOAD$", 0
+,SEQUENCE, 40, LxiEvent_Wait, "$WAIT_EVENT$", $TIMEOUT_MS$, "EVT_INFO"
+,SEQUENCE, 45, Judge, NEQ, "$EVT_INFO$", "ERROR_TIMEOUT", #TIMEOUT_ERR#
+,SEQUENCE, 50, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 60, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 70, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "EVT_PICKERING_TRIGGER_LOOP", "LOOP_CNT", "1"
+,SEQUENCE, 100, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 110, Wait, $INTERVAL$
+,SEQUENCE, 120, Jump, #LOOP_START#
+,SEQUENCE, #TIMEOUT_ERR#, Set_Data, "RESULT_DATA", "ERROR_TIMEOUT"
+,SEQUENCE, 140, Time_Stamp, false
+,SEQUENCE, 150, Exit
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 170, Exit
+
+COMMAND, "EVT_PICKERING_GET_EVENT_LOG", "LOG_DATA"
+,PARAM, "DEVICE_IP", Text, "対象機器IP", "127.0.0.1"
+,PARAM, "LOG_DATA", Range, "Event Log出力先", ""
+,SEQUENCE, 10, LxiEvent_GetLog, "$DEVICE_IP$", "LOG_DATA"
+,SEQUENCE, 20, Exit
+
+COMMAND, "EVT_PICKERING_CLOSE"
+,SEQUENCE, 10, LxiEvent_Close
+,SEQUENCE, 20, Exit
