@@ -41,6 +41,17 @@ BNC トリガケーブルなどのハードウェア配線を敷設すること�
 
 ---
 
+## 🖥️ GUI 画面の構成と操作方法
+
+TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「LXI Event」タブ** が表示されます。
+
+![TermAddIn_LxiEvent 通信設定画面](./Manual/LxiEvent/images/term_properties_lxievent.svg)
+
+* **LAN イベント通信設定**: マルチキャスト／ユニキャスト送信先アドレス（既定 `224.0.23.159` 等）、UDP ポート（既定 `5044`）、イベントドメイン・イベント ID、および待機タイムアウトを設定します。
+* **Event Logs 監視**: イベント送受信履歴の確認・フィルタ条件の既定値を画面上で管理できます。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiEvent アドイン取扱説明書](./Manual/LxiEvent/LxiEvent取扱説明書.Md)** を参照してください。
+
+---
 ## 🔌 提供コマンド一覧（`LxiEvent_*`）
 
 | コマンド名 | 主な役割・用途 |
