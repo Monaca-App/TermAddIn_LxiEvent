@@ -11,7 +11,7 @@
 
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`
-   * `Manual/Apr/TermAddIn/LxiEvent/LxiEvent取扱説明書.Md`（および配下の各コマンドリファレンス）
+   * `Manual/Apr/TermAddIn/LXI/LxiEvent/LxiEvent取扱説明書.Md`（および配下の各コマンドリファレンス）
    * `Manual/Apr/TermEmulator/TermEmulator操作説明書.Md`（TermEmulator 仮想スレーブ設定・.temu.xml プロファイル仕様）
 2. **対象機器マニュアル（LXI / SCPI 仕様）**
    * Pickering LXI Switching User Manual
@@ -43,7 +43,7 @@
 
 ## 🖥️ 4. TermEmulator 対向シミュレータ（Pickering_LxiSwitch_Event.temu.xml）作成仕様
 
-実機なしで Pickering_LxiSwitch_Event.csv の全コマンドを E2E 検証できるよう、`Manual/Apr/TermEmulator/TermEmulator操作説明書.Md` および `Manual/Apr/TermAddIn/LxiEvent/LxiEvent取扱説明書.Md`（TermEmulator 仮想スレーブ設定）に準拠した対向プロファイル **Pickering_LxiSwitch_Event.temu.xml** （TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF）を併せて作成してください。
+実機なしで Pickering_LxiSwitch_Event.csv の全コマンドを E2E 検証できるよう、`Manual/Apr/TermEmulator/TermEmulator操作説明書.Md` および `Manual/Apr/TermAddIn/LXI/LxiEvent/LxiEvent取扱説明書.Md`（TermEmulator 仮想スレーブ設定）に準拠した対向プロファイル **Pickering_LxiSwitch_Event.temu.xml** （TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF）を併せて作成してください。
 
 * **共通必須構成**:
   1. <Channel>（対象プロトコルキー、待受アドレス 127.0.0.1、対象ポート／マルチキャスト設定、Enabled="true"）

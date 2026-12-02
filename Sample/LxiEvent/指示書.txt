@@ -1,7 +1,7 @@
-ターミナルコマンド実行 を禁止した状態で、以下を実行してください
+﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.keysight.com/find/N6705C (Keysight N6705C Programmer's Reference) を元に、
 
 Keysight Technologies N6705C DC パワーアナライザ (LXI Event 同期) 用の LxiEvent マクロスクリプト自動生成 AI指示書を
@@ -18,7 +18,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Keysight_N6705C_Event.temu.xml
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.pickeringtest.com/ (Pickering LXI Switching User Manual) を元に、
 
 Pickering Interfaces 60-550 / LXI マトリクススイッチ (LXI Event 連携) 用の LxiEvent マクロスクリプト自動生成 AI指示書を
@@ -35,7 +35,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiEvent\Sample\Pickering_LxiSwitch_Event.temu
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiEvent\LxiEvent取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html (R&S FSV3000 / FSVA3000 User Manual) を元に、
 
 Rohde & Schwarz R&S FSVA3000 (LXI Event 同期スイープ) 用の LxiEvent マクロスクリプト自動生成 AI指示書を

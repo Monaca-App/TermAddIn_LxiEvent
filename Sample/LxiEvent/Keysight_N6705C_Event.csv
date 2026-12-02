@@ -14,7 +14,7 @@ COMMAND, "EVT_N6705C_INIT"
 
 COMMAND, "EVT_N6705C_TRIGGER_LOOP", "RESULT_DATA"
 ,PARAM, "SEND_EVENT", List, "送出EventID", "LAN0", "LAN1", "LAN2", "LAN3"
-,PARAM, "WAIT_EVENT", List, "待機EventID", "LAN1", "LAN0", "LAN1", "LAN2", "LAN3"
+,PARAM, "WAIT_EVENT", List, "待機EventID", "LAN1", "LAN0", "LAN2", "LAN3"
 ,PARAM, "EVENT_PAYLOAD", List, "送出ペイロード", "START", "TRIG", "SYNC"
 ,PARAM, "TIMEOUT_MS", List, "待機タイムアウト(ms)", "5000", "1000", "10000"
 ,PARAM, "COUNT", List, "実行回数", "1", "5", "10", "50"

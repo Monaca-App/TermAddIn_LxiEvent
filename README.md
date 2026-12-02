@@ -20,7 +20,7 @@
 BNC トリガケーブルなどのハードウェア配線を敷設することなく、Ethernet（LAN）上の UDP マルチキャスト（標準 `224.0.23.159:5044` / IPv6 マルチキャスト）および UDP ユニキャストを用いて、 **複数 LXI 計測器へのイベント同期トリガ送出（`LAN0`〜`LAN7`・カスタム EventID）、機器側イベントの受信待機、および LXI Event Logs（`/lxi/eventlog` 生 XML）の取得** を Excel シーケンスから実行できます。
 
 > [!NOTE]
-> **提供ステータスおよび利用前提（実装済み・リリース版）**  
+> **利用前提およびライセンス体系**  
 > 本エクステンションは [TermAddIn 本体](https://github.com/Monaca-App/TermAddIn) 上で動作する選択購入型の独立エクステンションとして提供しています。  
 > ライセンスは **`TermAddIn_LxiEvent` 個別ライセンス（一括 ¥32,000 / 月額 ¥3,000 / 週額 ¥1,000・税別）** です（ライセンス未配置時は 10 分間の期間限定試用モードで動作します）。
 
@@ -48,10 +48,11 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI Event Messaging 
 ![TermAddIn_LxiEvent 通信設定画面](./Manual/LxiEvent/images/term_properties_lxievent.svg)
 
 * **LAN イベント通信設定**: マルチキャストアドレス（既定 `224.0.23.159`）、UDP ポート（既定 `5044`）、IP 優先モード、イベントドメイン（既定 `0`）、およびタイムアウト（既定 `5000` ms）を設定します。
-* **Event Logs 監視**: イベント送受信履歴の確認・フィルタ条件の既定値を画面上で管理できます。
+* **イベント送受信・ログ取得**: 接続後は `LxiEvent_Send` / `LxiEvent_Wait` / `LxiEvent_GetLog` コマンドで UDP マルチキャスト送受信および `/lxi/eventlog` XML 取得を実行できます。
 * **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiEvent アドイン取扱説明書](./Manual/LxiEvent/LxiEvent取扱説明書.Md)** を参照してください。
 
 ---
+
 ## 🔌 提供コマンド一覧（`LxiEvent_*`）
 
 | コマンド名 | 主な役割・用途 |
