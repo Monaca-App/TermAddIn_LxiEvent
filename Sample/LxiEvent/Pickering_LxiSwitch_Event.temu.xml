@@ -8,9 +8,10 @@
       <ProtocolOption Key="BaseDelayMs" Value="5" />
       <ProtocolOption Key="DefaultStb" Value="16" />
       <ProtocolOption Key="DualStackIpv6" Value="true" />
-      <ProtocolOption Key="IdnResponse" Value="Pickering Interfaces,60-103B,SN10001,2.10" />
+      <ProtocolOption Key="IdnResponse" Value="Pickering Interfaces,60-550,SN10001,2.10" />
       <ProtocolOption Key="SubAddress" Value="0" />
-      <ProtocolOption Key="MulticastAddress" Value="224.0.23.159" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8080" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="LXI Switch Event Ack" Priority="10" PatternType="ContainsAscii" MatchPattern="LAN0" CaseSensitive="false" ReplyPayload="LXI_EVENT_ACK:LAN2" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />

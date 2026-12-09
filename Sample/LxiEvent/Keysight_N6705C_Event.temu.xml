@@ -10,7 +10,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="Keysight Technologies,N6705C,MY56000001,E.02.04" />
       <ProtocolOption Key="SubAddress" Value="0" />
-      <ProtocolOption Key="MulticastAddress" Value="224.0.23.159" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8080" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="LXI Event Echo" Priority="10" PatternType="ContainsAscii" MatchPattern="LAN0" CaseSensitive="false" ReplyPayload="LXI_EVENT_ACK:LAN1" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
