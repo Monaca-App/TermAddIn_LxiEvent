@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiEvent)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: LxiEvent - 60-550 / LXI マトリクススイッチ (LXI Event 連携)
 ; ==============================================================================
 TITLE, "LxiEvent - 60-550 / LXI マトリクススイッチ (LXI Event 連携)"
@@ -9,6 +9,7 @@ COMMAND, "EVT_PICKERING_INIT"
 ,PARAM, "MCAST_IP", Text, "マルチキャストIP", "224.0.23.159"
 ,PARAM, "PORT", Text, "UDPポート", "5044"
 ,PARAM, "DOMAIN", List, "LXIドメイン番号", "0", "1", "2"
+
 ,SEQUENCE, 10, LxiEvent_Open, "$MCAST_IP$", $PORT$, $DOMAIN$
 ,SEQUENCE, 20, Exit
 
@@ -23,6 +24,7 @@ COMMAND, "EVT_PICKERING_TRIGGER_LOOP", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "受信イベント結果", ""
 ,PARAM, "EVT_INFO", Work, "受信イベント情報", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Param_Set, "EVT_PICKERING_TRIGGER_LOOP", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, LxiEvent_Send, "$SEND_EVENT$", "$EVENT_PAYLOAD$", 0
@@ -45,6 +47,7 @@ COMMAND, "EVT_PICKERING_TRIGGER_LOOP", "RESULT_DATA"
 COMMAND, "EVT_PICKERING_GET_EVENT_LOG", "LOG_DATA"
 ,PARAM, "DEVICE_IP", Text, "対象機器IP", "127.0.0.1"
 ,PARAM, "LOG_DATA", Range, "Event Log出力先", ""
+
 ,SEQUENCE, 10, LxiEvent_GetLog, "$DEVICE_IP$", "LOG_DATA"
 ,SEQUENCE, 20, Exit
 
