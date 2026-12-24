@@ -37,7 +37,7 @@ BNC トリガケーブルなどのハードウェア配線を敷設すること�
 4. **`LxiSync` 等の他 LXI 拡張とのシームレス連携**
    * [TermAddIn_LxiSync](https://github.com/Monaca-App/TermAddIn_LxiSync) で算出した未来時刻文字列をデータペイロードとして送信するなど、他 LXI 拡張と組み合わせた同期シーケンスを構築できます。
 5. **`TermEmulator` 仮想スレーブ ＆ サンプル 4 点セット同梱**
-   * **サンプル CSV（`*.csv`）・生成 AI プロンプト（`*_prompt.md`）・ActiveX ボタン付き Excel サンプルブック（`*.xlsx`）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 3 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiEvent` 仮想スレーブ（`TermAddIn_LxiEvent.License` 相互共用）および **[c2c](https://github.com/Monaca-App/c2c)** の UDP モニターと組み合わせて検証できます。
+   * **サンプル CSV（`*.csv`）・生成 AI プロンプト（`*_prompt.md`）・実行ボタン付き Excel サンプルブック（`*.xlsx`・ActiveX 非依存）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 3 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiEvent` 仮想スレーブ（`TermAddIn_LxiEvent.License` 相互共用）および **[c2c](https://github.com/Monaca-App/c2c)** の UDP モニターと組み合わせて検証できます。
 
 ---
 
